@@ -34,11 +34,20 @@ header nav > ul {
 header nav > ul > li {padding:0 10px; position:relative;}
 header nav > ul > li > a {}
 header nav > ul > li > .sub {
-    position:absolute; 
+    opacity:0;
+    position:absolute;
+    transform:translateY(-50px);
+    transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
 }
 header nav > ul > li > .sub li {width:100px; padding: 10px 0 0;}
 header nav > ul > li > .sub li a {}
 header nav > ul > li > .sub li a:hover {color:#ddd;}
+header nav > ul > li:nth-child(4):hover .sub {
+    opacity:1;
+    transform:translateY(0);
+}
 /*section*/
 section {}
 section .sec1 {background-image:url(../images/bg_01.jpg)}
