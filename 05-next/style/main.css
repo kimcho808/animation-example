@@ -36,32 +36,43 @@ header nav > ul > li > a {}
 header nav > ul > li > .sub {
     opacity:0;
     position:absolute;
+    height:0; overflow:hidden;
     transform:translateY(-50px);
     transition:
     opacity 0.5s ease,
     transform 0.5s ease;
 }
+header nav > ul > li:nth-child(4):hover .sub {
+    opacity:1;
+    height:max-content;
+    transform:translateY(0);
+}
 header nav > ul > li > .sub li {width:100px; padding: 10px 0 0;}
 header nav > ul > li > .sub li a {}
 header nav > ul > li > .sub li a:hover {color:#ddd;}
-header nav > ul > li:nth-child(4):hover .sub {
-    opacity:1;
-    transform:translateY(0);
-}
 /*section*/
 section {}
-section .sec1 {background-image:url(../images/bg_01.jpg)}
-section .sec2 {background-image:url(../images/bg_02.jpg)}
-section .sec3 {background-image:url(../images/bg_03.jpg)}
+section .sec1 {background-image:url(../images/bg_01.jpg);}
+section .sec2 {
+    background-repeat:no-repeat, repeat-x, repeat;
+    background-image:
+        url(../images/person.png),
+        url(../images/space.png),
+        url(../images/bg_02.jpg);
+    background-size:auto, cover, cover;
+    background-position:90% center;
+    /* 2초 후에 1.5초 동안 애니메이션 1번 재생하고 종료 위치에서 정지 */
+    animation:bgAni 1.5s linear 2s both;
+}
+@keyframes bgAni {
+    0% {background-position:90% center;}
+    100% {background-position:20% center;}
+}
+section .sec3 {background-image:url(../images/bg_03.jpg);}
 section > div {
     background-size:cover; background-position:center;
     text-align:center; height:100vh; width:100%; 
     display:flex; flex-flow:column wrap; justify-content:center; color:#fff;
-}
-section > div:nth-child(2) {
-    background-repeat:no-repeat;
-    background-size:cover, cover;
-    background-position:40% center, center;
 }
 section > div h1 {
     font-family: 'Pattaya', sans-serif;
