@@ -1,0 +1,10 @@
+/* 바퀴 애니메이션 */
+@keyframes tirerotate {
+    0% {transform:rotate(0);}
+    100% {transform:rotate(365deg);}
+}
+/* 배경애니메이션 */
+@keyframes bgAni {
+    0% {background-position-x:0;}
+    100% {background-position-x:1000px;}
+}
