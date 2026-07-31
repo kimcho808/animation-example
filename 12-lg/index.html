@@ -17,7 +17,7 @@
         main {
             min-width:1400px; margin:0 auto;
             background:url(images/bg_intro.jpg) center;
-            background-size:cover;
+            background-size:cover; position: relative; z-index:60;
             height:100vh;
         }
         main .center {
@@ -27,22 +27,22 @@
         }
         main .video_bg {
             width:790px; height:640px; position:relative;
-            overflow:hidden; 
+            overflow:hidden;
         }
         main .video_bg video {
-            position:absolute;
-            left:-100px; top:-200px; z-index:10;
+            position:absolute; z-index:10;
+            left:-100px; top:-200px;
         }
         main .video_bg img {
-            position:absolute; 
-            left:0; top:0; z-index:20;
+            position:absolute;
+            left:0; top:0; z-index:30;
             width:100%;
         }
         main .txt_bg_ani {
-            background:url(images/bg_flow.png) repeat-x left top;
-            height:150px; width:100%;
-            position:absolute; z-index:30;
-            animation:bgAni 30s linear infinite;
+            background:url(images/bg_flow.png) repeat-x left center;
+            height:640px; width:100%;
+            position:absolute; z-index:20;
+            animation:bgAni 50s linear infinite;
         }
         /* 애니메이션 */
         @keyframes bgAni {
@@ -61,8 +61,8 @@
             <div class="video_bg">
                 <video src="video/golden.mp4" autoplay muted loop></video>
                 <img src="images/img_intro.png" alt="">
+                <div class="txt_bg_ani"></div>
             </div>
-            <div class="txt_bg_ani"></div>
         </div>
     </main>
 </body>
